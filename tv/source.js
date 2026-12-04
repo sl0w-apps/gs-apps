@@ -147,7 +147,7 @@
             }
             if (p.t === 'done') {
               if (p.ok) show('done');
-              else failWith(typeof p.error === 'string' && p.error ? p.error.slice(0, 200) : 'Cancelled on the car.');
+              else failWith(typeof p.error === 'string' && p.error ? p.error.slice(0, 200) : 'Canceled on the car.');
               return null;
             }
           }
