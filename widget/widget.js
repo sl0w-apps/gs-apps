@@ -281,7 +281,7 @@
   if (h.get('v') === '2') {
     var st = parseState(h.get('s'));
     if (!st) { failWith('This code is not complete. Scan the code on the car’s screen again.'); return; }
-    if (h.get('a')) { try { var app = cleanName(new TextDecoder().decode(fromB64u(h.get('a')))).slice(0, 40); if (app) { $('app').textContent = app + ' · logo'; document.title = app + ': send a GIF'; } } catch (e) { /* plain title */ } }
+    if (h.get('a')) { try { var app = cleanName(new TextDecoder().decode(fromB64u(h.get('a')))).slice(0, 40); if (app) { $('app').textContent = app; document.title = app + ': send a GIF'; } } catch (e) { /* plain title */ } }
     var w = Number(h.get('w')), hh = Number(h.get('h'));
     formPage(st, w > 0 && hh > 0 && w <= 4096 && hh <= 4096 ? { w: w, h: hh } : null, Number(h.get('i')) >= 1, Number(h.get('i')) >= 2 || h.get('j') === '1');
   } else {
