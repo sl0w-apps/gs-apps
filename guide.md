@@ -1,10 +1,11 @@
 # G's Apps user guide
 
-G's Apps are three apps for your BMW's iDrive 7 screen:
+G's Apps are four apps for your BMW's iDrive 7 screen:
 
 - **G's Dash**: your driver display, on the center screen, the instrument cluster and the head-up display (HUD)
 - **G's Music**: what your phone is playing, full screen, with album art and synced lyrics
 - **G's TV**: video while parked (experimental)
+- **G's Games**: classic console games while parked, with your phone or a USB pad as the controller
 
 This page is static: it doesn't send or store anything. G's Dash's **Help** page has a QR code back to it.
 
@@ -14,9 +15,10 @@ This page is static: it doesn't send or store anything. G's Dash's **Help** page
 2. [G's Dash](#gs-dash)
 3. [G's Music](#gs-music)
 4. [G's TV](#gs-tv)
-5. [Troubleshooting](#troubleshooting)
-6. [Questions](#questions)
-7. [Getting help](#getting-help)
+5. [G's Games](#gs-games)
+6. [Troubleshooting](#troubleshooting)
+7. [Questions](#questions)
+8. [Getting help](#getting-help)
 
 ---
 
@@ -29,21 +31,28 @@ This page is static: it doesn't send or store anything. G's Dash's **Help** page
 - Internet in the car, to activate, and for lyrics, artwork and video. See [Get the car online](#get-the-car-online).
 - Your order code (it looks like `ABCD-2345`).
 
+Three tools install with the apps, from the same source:
+
+| Tool | What it adds | Installed with |
+| --- | --- | --- |
+| **G's Helper** | One-tap fixes on G's Dash's Help page, and your settings kept through a reinstall | G's Dash, G's Music and G's TV |
+| **G's TV Tools** | Your iPhone's screen in G's TV, Send, YouTube, and HEVC and 4K video | G's TV |
+| **G's Games Emulator** | Runs the games | G's Games |
+
 Optional tools from the Store add more:
 
 | Tool | What it adds | Where to find it in the Store |
 | --- | --- | --- |
 | **Cluster renderer** | Anything in the instrument cluster or the HUD: theme dials, logo, lyrics, video | The built-in `robertnisipeanu/idrive-apps` source |
 | **Maps on cluster** | The CarPlay map in the cluster and the HUD | The built-in `robertnisipeanu/idrive-apps` source |
-| **G's Helper** | One-tap fixes on G's Dash's Help page, and your settings kept through a reinstall | `sl0w-apps/gs-apps` |
-| **G's TV Mirroring** | Your iPhone's screen in G's TV | `sl0w-apps/gs-apps` |
 
 ### Install
 
 1. In the Store, open **Settings** and add the source `sl0w-apps/gs-apps` (Releases).
-2. Install **G's Dash**, **G's Music** and **G's TV**.
+2. Install **G's Dash**, **G's Music**, **G's TV** and **G's Games**. The Store installs G's Helper, G's TV Tools and
+   G's Games Emulator first, by itself.
 3. Install any optional tools you want from the table above. A tool marked *Restart pending* starts working after a
-   head-unit restart (Store: **Settings**, **Restart head unit**).
+   head-unit restart (Store: **Settings**, **Restart head unit**). G's Helper is one of these the first time.
 
 Updates show up in the Store and never install on their own. Open **Installed** and tap **Update** or **Update all**.
 
@@ -59,8 +68,8 @@ hotspot works. The Store shows **Online** once it's connected. G's Dash's **Opti
 2. Open any of the apps. The activation screen appears and reads the car's VIN by itself.
 3. Type your order code and press **Activate**.
 
-The app starts as soon as it's licensed. One code covers all three apps on one car, so the other two start without
-asking. The license doesn't expire, and after activation the apps work without internet.
+The app starts as soon as it's licensed. One code covers all four apps on one car, so the others start without
+asking. If you activated before G's Games came out, it starts with the license you already have: no new code. The license doesn't expire, and after activation the apps work without internet.
 
 **Where's my code?** It comes by email shortly after your order confirmation. If you can't find it, open the
 activation code page linked in your order confirmation and enter your order number and the email or phone number you
@@ -78,7 +87,7 @@ G's Dash opens on **Drive**. Swipe left or right to change page:
 
 | Page | What it shows |
 | --- | --- |
-| **Favorites** | Up to eight favorite themes. Tap one to switch to it, tap **+** to add the theme that's on now, and tap **x** to take one off. |
+| **Favorites** | Up to 16 favorite themes, shown as their Theme page cards. Tap one to switch to it, tap **+** to add the theme that's on now, and tap **x** to take one off. |
 | **Drive** | Shift lights, gear, revs, speed, drive mode, oil and coolant, and a panel (G-meter, music or your logo) |
 | **Warm-up** | Oil and coolant coming up to temperature |
 | **G-force** | The G-meter and your peaks. Hold a finger still on it to reset the peaks. |
@@ -99,15 +108,15 @@ Tap the **G** for **Options**. Every Options page has a **Dash** button (top rig
 | **Help** | This guide, fixes for the cluster and HUD, and reset |
 
 **Enabled** (top of Options) turns G's Dash off in the car without removing it. Off, the cluster, the HUD and the
-ambient light are all the car's own: G's Dash draws nothing there, and G's Music and G's TV stay off the cluster and the
-HUD too. The dash on the center screen still works. Turn it back on in the same place.
+ambient light are all the car's own: G's Dash draws nothing there, and G's Music stays off the cluster and the HUD too.
+G's TV still shows there when you send its picture there. The dash on the center screen still works. Turn it back on in the same place.
 
 ### Themes
 
 Open **Options**, **Theme**:
 
 - Tap a card to switch to that theme at once.
-- Star a theme to add it to Favorites (eight at most).
+- Star a theme to add it to Favorites (16 at most).
 - Where a theme has colors, pick one on the Theme card.
 
 Each theme styles the center screen, the cluster and the HUD together. Cards marked **FULL** draw the whole cluster,
@@ -121,10 +130,13 @@ the logo, lyrics or G's TV. The car's own readouts around its map stay hidden.
 | Desktop '98, Pocket, Heist, Arcade, Pod '04, iDrive CCC | A 90s desktop, a pocket console, a getaway, a coin-op racer, a music player, the first iDrive | No |
 | Tuner, Vinyl | 90s tuner dials; the music first (artwork, lyrics, a turntable speedometer) | No |
 | LCI 2 | A late M car's race display round the map: the speedometer's blue chevron and the tach's red one by the cluster's edges, the speed and gear inside them | No |
-| GT3, E46, Jet, Group C, Agent, Synthwave, LCI | A GT3 race dash, the E46's orange dials, a fighter jet, an 80s endurance racer, a spy car's gadget dashboard, an 80s neon night drive, a late M car's curved display (the G-meter in a blue hexagon, the gear huge, the revs as a slanted red band) | Yes, switchable |
+| GT3, E46, Jet, Group C, Agent, Synthwave, LCI 4 | A GT3 race dash, the E46's orange dials, a fighter jet, an 80s endurance racer, a spy car's gadget dashboard, an 80s neon night drive, a late M car's curved display (on the whole cluster a faceted blue panel with the speed and the gear, a slanted red rev bar, shift lights over the top and slanted oil, coolant and fuel gauges; round the map, the G-meter in a blue hexagon and a slanted rev band) | Yes, switchable |
 | Apex, Dials, RPG, Blueprint | A modern sport cluster, five classic gauges, a role-playing game's menu, an engineering drawing | Always |
+| LCI | A late M car's curved display: the G-meter in a blue hexagon, the gear huge in a blue panel, the revs as a slanted red band; round the map, the same split cluster as LCI 4 | Yes, switchable |
 | LCI 3 | The M View hex across the whole cluster: a navy plate, the gear with its program beside it, a blue speed line and a red rev band | Always |
-| Prototype, Touring, MCF1, E30, MCF1R | Race dashes after real ones: a prototype's boxed display, a touring car's white LCD, an endurance car's amber LCD, a late-80s analog cluster, a steering-wheel LCD with shift lights | Always |
+| F90 | A late-2010s M sedan's digital cluster: two big round dials on black, white rims and italic figures, silver-edged red needles on chrome hubs, the tach's band yellow just before your redline and red past it; between them the drive mode under the engine, suspension and steering icons and the gear with three shift bars, red and silver lines below, the speed and oil temperature in figures inside the dials, the fuel and coolant on short arcs outside them | Always |
+| Track | An M car's own M view: two crescent rev bands either side of the gear and speed, lit silver with a red tip at your revs and flashing white past your shift point; shift arrows by the gear; a G diagram on the left (the g as a red dot round a car seen from above), a list in the car's drive-settings style on the right (the drive mode and its level, coolant, shift coming up); fuel and oil temperature on arcs in the corners | Always |
+| Prototype, Touring, MCF1, E30, ZGT | Race dashes after real ones: a prototype's boxed display, a touring car's white LCD, an endurance car's amber LCD, a late-80s analog cluster, a steering-wheel LCD with shift lights | Always |
 
 Colors and the stock-style dial themes (M Style to Vector) draw their own fuel and oil gauges in the theme's
 style, filled to the level, the oil in °F or °C. Group C comes in six colors: Amber, Green, Red, Teal, Blue and White.
@@ -139,10 +151,12 @@ Some themes have a Drive page of their own:
 | **Blueprint** | The g-forces as a free body diagram, your records as a parts list, and oil, water and fuel in section |
 | **Synthwave** | Your records as arcade high scores (tap the session to restart it), the road rolling by at your speed, and a neon g-force ring |
 | **Agent** | Your records as a mission log, the g-forces on a threat radar, and the car's systems with a status line |
-| **Prototype, Touring, MCF1, MCF1R** | Your records (tap the session to restart it), the theme's own instrument and the G-meter |
-| **LCI** | Your drive in diagonal panels, as that car's own home screen arranges them: Drive (the gear huge, the speed, the drive mode), Revs (the rpm and a slanted red bar, SHIFT at your shift point), Engine (oil, coolant and fuel, each Cold, Ready, Hot or Low) and, in the panel's place, G-force (the g in the cluster's hexagon and your most this session). |
+| **Prototype, Touring, MCF1, ZGT** | Your records (tap the session to restart it), the theme's own instrument and the G-meter |
+| **LCI**, **LCI 4** | Your drive in diagonal panels, as that car's own home screen arranges them: Drive (the gear huge, the speed, the drive mode), Revs (the rpm and a slanted red bar, SHIFT at your shift point), Engine (oil, coolant and fuel, each Cold, Ready, Hot or Low) and, in the panel's place, G-force (the g in the cluster's hexagon and your most this session). |
 | **LCI 2** | The same as LCI's: your drive in diagonal panels (Drive, Revs, Engine and G-force). Its HUD has yellow shift lights over a slanted rev bar. |
 | **LCI 3** | A drift game your driving plays: a coupe from above on a hexagon floor yaws with the cornering g, its tail stepping out, light trails from its rear wheels (blue as it grips, red as it slides). Each slide is scored as it ends, with your best and the session's total in the DRIFT panel. Its HUD is LCI 2's, a little wider and shorter. |
+| **F90** | Your drive in four upright tiles, in the style of that car's own head unit: Drive (the gear huge, the speed, the drive mode), Revs (the rpm and a bar, red past the redline, SHIFT at your shift point), Engine (oil and coolant, READY, COLD or HOT, and the fuel) and G-force (music or the logo there instead when picked). Its HUD is a round tach with the red needle. |
+| **Track** | Your session for a track day: its time (tap it to start again) and its records (top speed, the most lateral, braking and accelerating g, the highest revs), a trace of the last 30 seconds (the speed in white, the revs in red) and a friction circle with the g's trail. Its HUD has shift lights over a rev bar. |
 | **E46, E30** | The car's two center air vents, with the panel in the right one. Tap the hazard switch between them to step through your favorites. |
 
 ### A theme for each driving mode
@@ -151,12 +165,43 @@ Some themes have a Drive page of their own:
 and red for Sport. It's off by default.
 
 1. Turn on **Theme per driving mode**.
-2. Tap a mode to give it the theme that's on now. Or just pick a theme while driving in a mode, and it's kept for that
-   mode.
+2. Tap a mode to give it the theme that's on now. Tap its **x** to clear it.
+
+A mode's theme only changes when you tap it here. Picking another theme while you drive doesn't change what the mode
+is set to: the theme you picked stays until the car changes mode, and the mode's own theme comes back the next time
+the car is in it.
 
 Comfort, Eco Pro, Sport, Sport+ and Individual are always listed, plus any other mode once the car reports it. The
-theme changes once a mode has been on for 2 seconds, so stepping through the modes doesn't flick through each theme.
+theme changes once a mode has been on for a moment, so stepping through the modes doesn't flick through each theme.
 A mode with no theme keeps whatever is on.
+
+### Changing themes on the cluster
+
+The old theme stays on the cluster until the new one is ready, then its two halves slide apart to show it. A theme
+with **Max speed** or **Max rpm** set takes a moment longer the first time after an update; the old one keeps running meanwhile. The themes you
+used last stay loaded on the cluster, and your next favorite and your drive modes' themes are loaded ahead while you drive, so changing to one of those is quick. The slide starts once the new theme and the
+middle (your logo, in a split theme) are ready, so it may come a moment after the pick. With
+a split theme, the map in the middle stays while the dials change, including while a full-cluster theme slides in over
+it. Leaving a full-cluster theme, the middle stays dark until the new theme is up, never the car's own. Set **Theme change** in the settings to **Fade** if
+you'd rather it fade away, or **Off** to have the old one go first (the car's own cluster shows for a moment in between). A
+theme you pick goes up straight away; tapping through several in a row puts up the last one you stop on.
+
+A theme the cluster hasn't shown lately can take a few seconds the first time. While it loads, the card you tapped on
+the **Theme** page shows **Loading cluster** with a spinner, then **On the cluster** with a check once it has slid in.
+Switching with the gear on Drive or the BC button, the toast says the same. A quick switch shows nothing.
+
+### Drive mode pop-up
+
+When you change the drive mode, the center screen dims and shows the new mode's name full screen for a couple of
+seconds in the mode's color (Sport in orange, Comfort in blue, Eco Pro in green), as the car's own pop-up does. With
+**Theme per driving mode** on, it also names the theme that mode brings. Tap the screen to close it early. It shows
+over any page of G's Dash while G's Dash is on screen.
+
+The cluster shows the name too, over your theme. It's see-through, so the dials and needles still read behind it,
+and the car's warning lights and bottom strip stay visible.
+
+**Drive mode pop-up** in the settings picks where it shows: **Center screen and cluster** (the default), **Center
+screen**, **Cluster** or **Off**.
 
 ### Ambient light
 
@@ -188,8 +233,8 @@ layout, it can be coded to M with BimmerCode.
 
 | Pick | Shows |
 | --- | --- |
-| **Auto** | Directions during a route; G's TV or G's Music when they play there; otherwise the logo |
-| **Logo** | Your logo, all the time |
+| **Auto** | Directions during a route; G's TV or G's Music when they play there; otherwise the logo, also while you use another app for as long as your theme stays on the cluster |
+| **Logo** | Your logo |
 | **Music** | G's Music's lyrics or visualizer |
 | **Map** | The CarPlay map (needs Maps on cluster) |
 | **Stock** | The car's own |
@@ -200,32 +245,47 @@ layout, it can be coded to M with BimmerCode.
 | --- | --- |
 | **Auto** | The map during a route; lyrics while a song plays; otherwise your theme |
 | **Theme** | Your theme's HUD |
-| **Music** | G's Music's lyrics |
+| **Music** | G's Music's lyrics, or the song's title and artist when it has no synced lyrics |
 | **Map** | The HUD map (needs Maps on cluster) |
 | **Stock** | The car's own |
 
-**The BC button** on the end of the turn signal stalk steps through the cluster picks, or the HUD picks with
-**BC button steps the HUD** on, skipping any that can't show right now. Press it a few times quickly to jump ahead; the
-pick changes once, about a second after your last press.
+Whatever the picks, G's TV's picture takes the cluster's middle or the HUD while you send it there (parked only), and
+the pick comes back when it stops. Directions during a route still take the cluster's middle, and so does a whole-cluster
+theme.
+
+Each pick has its own icon; **Stock**, the car's own, has none. A pick that can't show right now says why in amber. The bar under the picks says what the cluster's center and the dials show right now.
+
+**The BC button** on the end of the turn signal stalk steps through the cluster picks, the HUD picks or your favorite
+themes: choose which under **Advanced**. It skips any pick that can't show right now. Press it a few times quickly to
+jump ahead; the change comes once, about a second after your last press.
 
 **Switches:**
 
 | Switch | Default | What it does |
 | --- | --- | --- |
 | **Theme dials** | On | Your theme's dials on the cluster. Off gives the car's own dials back. |
-| **Full cluster** | On | GT3, E46, Jet, Group C, Agent, Synthwave and LCI only. On draws the whole cluster; off leaves the middle for your cluster pick. |
+| **Full cluster** | On | GT3, E46, Jet, Group C, Agent, Synthwave, LCI and LCI 4 only. On draws the whole cluster; off leaves the middle for your cluster pick. |
 | **Beside the car's HUD** | On | Draws your HUD smaller, next to the car's own speed and speed-limit sign instead of under them |
+
+**Advanced** (the button at the bottom right of **Cluster & HUD**):
+
+| Setting | Default | What it does |
+| --- | --- | --- |
 | **Stay on in other apps** | On | Keeps your theme's dials and HUD while you use another app. Off, the car's own come back a few seconds after you leave G's Dash. |
 | **Cluster sensor fix** | Off | For cars with a driver-attention camera over the top middle of the cluster (some M3 and M4 models). Whole-cluster themes draw a little smaller, clear of it. |
 | **Cover AUTO H icons** | Off | Every theme leaves two small see-through boxes at the top right for the car's AUTO H and light icons. On, the theme covers them. |
-| **BC button steps the HUD** | Off | Off, the BC button steps the cluster picks. On, it steps the HUD picks instead. |
+| **BC button** | Cycle cluster | What the BC button steps through: **Cycle cluster** (the cluster picks), **Cycle HUD** (the HUD picks) or **Cycle favorite themes** (the themes you starred on the **Theme** page; it needs two or more). |
 
 **Good to know:**
 
-- While a whole-cluster theme shows, the middle is the theme's: no map, logo, lyrics or G's TV there.
+- While a whole-cluster theme shows, the middle is the theme's: no map, logo, lyrics or G's TV there. G's TV's
+  picture still shows on the HUD.
 - With theme dials on, the car's speed-limit sign and cruise-control readout under the speedometer are covered. Turn
   **Theme dials** off to see them.
 - The car's warning lights and its messages under the map (a seat belt or door warning, for example) stay visible.
+- When the middle of the cluster changes (to the map, the logo or G's Music), it goes dark for a moment while the new
+  picture loads, instead of showing the car's own map. If the new picture never comes (no map from the phone, say),
+  the car's own shows after 5 seconds.
 - Nothing is drawn on the cluster or the HUD while the car switches on or off. It comes back a few seconds later.
 - If a theme makes the cluster restart, G's Dash goes back to the car's own dials (or HUD) and says so on this page.
   It stays off for that theme, after updates too, until you tap **Restart cluster** on Help. Other themes work as usual.
@@ -273,13 +333,12 @@ Uploading needs the car online.
 | Item | What it does |
 | --- | --- |
 | **QR code** | Opens this guide on your phone |
-| **Cluster report** | Turns the QR code into a report of what the cluster did. Scan each code (tap for the next) and send the text with your question. It holds no VIN or address. |
+| **Cluster report** | Turns the QR code into a report of what the cluster did. Scan it and your phone opens the report as one text file: send that with your question. The file is online for 3 hours, and anyone with its link can read it; it holds no VIN or address. Without internet in the car, the code holds a short report as text instead. |
 | **Restart cluster** | For a cluster or HUD that is stuck, blank or dark. With G's Helper installed it restarts the Cluster renderer and clears its guard, then remakes the logo, dials and HUD. Without it, it remakes G's Dash's logo, dials and HUD only. |
 | **Reset display guard** | Turns the cluster's dials or the HUD back on after the Cluster renderer switched them off (a dark cluster that a restart does not fix). Needs G's Helper. |
 | **Restart renderer** | Restarts the Cluster renderer. Needs G's Helper. |
 | **Restart head unit** | Restarts the head unit. Needs G's Helper. |
 | **Reset options** | Puts every G's Dash option back to its default. Your logos stay. |
-| **Remote logs** | For support. It says *Not set up* on most cars, and that's fine. |
 
 Each fix asks before it does anything. Your settings, favorites and last theme are kept through updates. With
 G's Helper installed they also come back if you remove G's Dash and install it again. If Help says *Settings not
@@ -313,18 +372,54 @@ The **Preview** box shows the visualizer as you set it. The cluster's visualizer
 motion.
 
 Lyrics in the cluster and the HUD need the Cluster renderer. In the cluster they show when G's Dash's cluster pick is
-**Auto** or **Music**.
+**Auto** or **Music**. On the HUD, **Music** shows the title and artist for a song without synced lyrics; **Auto**
+shows only lyrics and leaves the HUD to your theme otherwise.
 
 ---
 
 ## G's TV
 
-Experimental. The picture shows on the center screen only while the car is in Park.
+Experimental. The picture shows on the center screen only while the car is in Park. With **G's TV Tools**,
+H.264 and HEVC play up to 4K, shown at 1080p, including a portrait clip from a phone (4K needs version 0.4.0). Without that tool, or when it
+is missing or too old, video is H.264 up to 720p and the car says: Install or update G's TV Tools for 1080p and HEVC.
+While a video plays, the status line names the decoder. Hardware shows frames per second and how many were dropped.
+The built-in decoder shows how many milliseconds a frame took. A video can still stutter if that number stays high.
 
 - **Spelunkr:** channels of programs. **Guide** lists what's on.
-- **Your sources:** a direct MP4 (H.264) link. Tap **Add source** and scan the code with your phone to send one. Hold a
-  source to rename, change or remove it.
-- **Cluster** and **HUD** put the picture there too, while parked.
+- **YouTube:** search and watch YouTube, parked only. Needs **G's TV Tools** 0.10.3 or newer and the car on your
+  phone's hotspot. Tap the search field for the car's own keyboard (the one the Store's Add source uses), or type
+  on the keys G's TV shows under it. Your last searches show in the empty field. Tap **Search**, then a video. Results
+  come 20 at a time: **More results** under the list adds the next 20. Tap the picture for **Pause**, the 10-second
+  skips, **Skip ad**, and **Center**, **Cluster** or **HUD** for where the picture plays (the same choice as the
+  phone's picture; the cluster and HUD need the **Cluster renderer** tool). It is YouTube's own website in a browser
+  that G's TV Tools runs, so YouTube's ads play. The first time, G's TV Tools downloads that browser (about 130 MB
+  over the hotspot). A bar shows how far YouTube has got: the download, starting the browser, then opening, buffering
+  and starting the video. With G's TV Tools 0.11.0 or newer, the car's hardware decoder shows the picture, so it plays
+  smoothly; the bar stays up for a few seconds at the start until that picture is ready. Older versions send fewer
+  pictures a second. The video pauses when the car leaves Park. With G's TV
+  Tools 0.12.0 or newer, the sound plays through the car's speakers (experimental, **Settings**, **Sound**): it starts
+  a few seconds after the picture, and again after a skip or an ad. **Phone** (next to **Search**) shows two
+  ways to pick the video on a phone. Scan the QR code with a phone on the car's Wi-Fi to open a page where you paste
+  a YouTube link (in the YouTube app: Share, then Copy link) or type a search, and can pause or skip what is playing;
+  the code changes each time YouTube is opened, and opening YouTube stops **Send**. Or cast from the YouTube app
+  (G's TV Tools 0.13.0 or newer): tap the app's Cast icon and choose **G's TV** when
+  the phone is on the same Wi-Fi as the car, or link it with the TV code shown (in the app: your picture, Settings,
+  General, Watch on TV, Enter TV code). The video plays on the car while the YouTube page is open; play, pause and
+  skip work from the phone and from the car. Where G's TV Tools (0.14.0 or newer) has the YouTube sign-in,
+  **Phone** also has **Sign in**: the car shows a code, you open google.com/device on your phone (or scan the code),
+  type it and choose your account. **Liked**, **Playlists** and **Subscriptions** then list your own videos, on the
+  **Phone** view and in the empty search field. G's TV can only read those lists; **Sign out** forgets the account.
+  Videos still play with YouTube's ads, as when signed out.
+- **Your sources:** a direct H.264 MP4, or an HLS link (a `.m3u8` of H.264 video and AAC sound). Tap **Add source** and
+  scan the code with your phone to send one. Hold a source to rename, change or remove it.
+- **Send:** a video from the phone's camera roll. The car shows a QR code. On the phone, choose the video and keep that
+  page open. Play, pause, the 10-second skips and the bar on the phone control the picture. The car does not keep a copy. On an iPhone the
+  picker often converts the video to H.264. HEVC plays when G's TV Tools 0.3.0 is installed. The page says whether
+  its port is listening and whether this car can open it.
+- **Cluster** and **HUD** put the picture there too, while parked. It comes first there, whatever G's Dash's picks,
+  except during a route (the cluster shows the directions) and while a whole-cluster theme shows (the HUD still works).
+  In the cluster the picture is sized to the part of the middle you can see (your G's Dash theme's map window, or the
+  car's own map between its dials), so none of it is hidden under the dials or their fade.
 - **Settings** (tap the **G**): each setting shows all its choices; tap the one you want.
   - **TV:** what happens after driving (resume, or what's on now), the frame rate, and sound (experimental, the car's
     speakers by default).
@@ -332,7 +427,7 @@ Experimental. The picture shows on the center screen only while the car is in Pa
 
 ### Phone mirroring
 
-Needs the **G's TV Mirroring** tool. Open G's TV and tap **Phone**.
+Needs the **G's TV Tools** tool. Open G's TV and tap **Phone**.
 
 To mirror an iPhone:
 
@@ -342,6 +437,32 @@ To mirror an iPhone:
 4. For sound, choose the car's Bluetooth as the iPhone's audio output.
 
 **Stop** turns the receiver off. **Picture** chooses the center screen, the instrument cluster or the HUD.
+
+## G's Games
+
+Classic console games on the center screen, only while the car is in Park: NES, SNES, Game Boy, Game Boy Color, GBA,
+Genesis, PlayStation and Nintendo 64. You supply the games: none are included, and G's Games doesn't download any.
+
+- **Library:** a tile for each console, with your games on it, and a **Continue** card for the last game you played.
+  Tap a console to see its games, then a cover to play. **Get artwork** finds covers when the car is online. **Edit**
+  lets you find a game's artwork again, clear it, or delete the game.
+- **Add games:** scan the code with your phone and send a game you own: the game file or a `.zip` of it. A
+  PlayStation game can be a `.cue` with its `.bin` tracks, a `.chd`, a `.pbp` or an `.iso`. Games, saves and artwork
+  share up to 2 GB (less if you choose, in **Settings**). **New link** gives a new code and stops the old one.
+- **PlayStation needs its BIOS,** a 512 KB file from a PlayStation you own. Open **PlayStation** in the library and
+  scan its code to send it.
+- **Players:** up to four. Each phone that scans the code on **Players** becomes the next player and shows a
+  controller; a USB pad plugged into the car's USB port does too. Tap one player, then another, to swap them.
+  **Buttons** sets which button does what for that pad and each console, and the stick's directions.
+- **Playing:** the game shows in the middle with nothing over it. **Full screen** shows just the game; tap it, or
+  press the controller's back button, to get the buttons back.
+- **Pause** opens the pause menu: **Resume**, **Restart** and **Quit**, three save slots, **Where you left off**, and
+  the options: **Sound**, **Also on** (a copy of the game in the cluster or on the HUD, with the Cluster renderer),
+  and **Full screen** (**Fit** keeps the game's shape, **Stretch** fills the screen). The back button resumes. If
+  something is wrong, the **Status** lines at the bottom of the pause menu say what.
+- **When the car moves,** the game saves where you are and stops. Park again and it picks up right there.
+
+Nintendo 64 and PlayStation are the most demanding: some games may run slowly.
 
 ---
 
@@ -357,7 +478,7 @@ To mirror an iPhone:
 | "This code is already on another car" | A code is for one car. See [Getting help](#getting-help) to have it moved. |
 | "This license is not active" | The order was refunded or charged back. |
 | "This code does not include the apps" | It's a Garage-only code. A Garage + Apps code works. |
-| "Update the app in the Store" | Update all three apps in the Store, then try again. |
+| "Update the app in the Store" | Update all the apps in the Store, then try again. |
 
 ### Internet
 
@@ -375,7 +496,7 @@ To mirror an iPhone:
 | G's Dash went back to the car's own dials or HUD | That theme made the cluster restart, so G's Dash keeps it off. Pick another theme, or **Restart cluster** to try it again. |
 | The cluster stays dark, even after restarting the head unit | Pick another theme (or turn **Enabled** off in **Options**), then **Help**, **Restart cluster** with G's Helper installed. Updating the Cluster renderer also clears it. |
 | The HUD went back to the car's own and stays there | **Help**, **Reset display guard** (needs G's Helper), or update the Cluster renderer. |
-| A camera covers the top of the cluster | Turn on **Cluster sensor fix** (**Cluster & HUD**). |
+| A camera covers the top of the cluster | Turn on **Cluster sensor fix** (**Cluster & HUD**, then **Advanced**). |
 | The speed-limit sign or cruise control is hidden | Theme dials cover it. Turn **Theme dials** off to see it. |
 | The cluster dials look out of place | They're built for the cluster's M layout. Code the cluster to M with BimmerCode. |
 
@@ -394,9 +515,31 @@ To mirror an iPhone:
 | Problem | What to do |
 | --- | --- |
 | No picture | It plays only in Park. |
-| Phone mirroring asks for G's TV Mirroring | Install it from `sl0w-apps/gs-apps`, then open **Phone** again. |
+| "Install or update G's TV Tools for 1080p and HEVC" | The video is HEVC or larger than 720p, and the mirroring tool is missing, older than 0.3.0, or its hardware decoder did not start. The words in parentheses say which. H.264 up to 720p still plays. |
+| "4K needs G's TV Tools 0.4.0 or newer" | The decoder on the car is older. Update G's TV Tools from the Store. If it is up to date, a second, older copy may be installed (from another Store source): remove the older one. |
+| "4K needs G's TV Tools' hardware decoder" | The decoder did not answer. The words in parentheses say why. Restart the car once; if it stays, reinstall G's TV Tools. |
+| "plays up to 4K" | The video is larger than 4K. Use a smaller copy. |
+| "plays up to 720p" | The built-in decoder's limit, when the mirroring tool is not in use. |
+| "sound is not AAC" | The picture can still play. The car's speakers need AAC. |
+| YouTube: "needs G's TV Tools 0.10.3 or later" | Update G's TV Tools in the Store. |
+| YouTube: "Waiting for G's TV Tools' YouTube service" | The service is not answering. Update G's TV Tools to 0.10.3 or later (earlier versions could not start it on the car). If it is up to date, restart the car once; if it stays, reinstall G's TV Tools. |
+| YouTube: "needs ... MB free on the head unit" | The browser's first download did not fit. Remove something large from the Store, then open YouTube again. |
+| YouTube asks to check that this is not a robot | YouTube is limiting this connection. Try again later. |
+| The phone cannot open the Send page | Install **G's TV Tools** from this Store, keep the car on the phone's hotspot, and leave **Send** open. Stop turns it off. |
+| Phone mirroring asks for G's TV Tools | Install it from `sl0w-apps/gs-apps`, then open **Phone** again. |
 | The phone's picture dropped | The Phone page says why. Pick **G's TV** in Screen Mirroring on the iPhone again. To watch a video, start Screen Mirroring first and play the video in its app, rather than using the app's own AirPlay button. |
 | No sound | Sound is experimental. Check that **Settings**, **Sound** is on **Car speakers**, and that the car's volume is up. |
+
+### G's Games
+
+| Problem | What to do |
+| --- | --- |
+| A game doesn't start | Pause, or open the play page, and read what it says. **Restart emulator** starts the emulator again. If it says G's Games Emulator is missing or too old, install or update it from the Store. |
+| A PlayStation game won't start | It needs its BIOS. Open **PlayStation** in the library and send the BIOS from your phone. |
+| The phone page won't open | Keep the car on the phone's hotspot and the **Add games** or **Players** page open. **New link** makes a new code. |
+| A button does the wrong thing | **Players**, then **Buttons** on that player: set it for that console. |
+| No sound, or it breaks up | Check **Sound** in the pause menu and the car's volume. The **Status** lines in the pause menu say what the sound is doing. |
+| The game runs slowly | Nintendo 64 and PlayStation games are the most demanding. **Status** in the pause menu shows the speed. |
 
 ---
 
@@ -414,7 +557,8 @@ Once activated, the apps start without internet.
 **How do I remove the apps?** Remove them in the Store. To put the cluster and HUD back to stock first, set both
 picks to **Stock** and turn **Theme dials** off (**Cluster & HUD**).
 
-**Is it safe to use while driving?** G's TV shows video only in Park. Don't let any app distract you while driving.
+**Is it safe to use while driving?** G's TV shows video and G's Games plays only in Park. Don't let any app distract
+you while driving.
 
 ---
 
@@ -423,7 +567,7 @@ picks to **Stock** and turn **Theme dials** off (**Cluster & HUD**).
 Most problems are covered in [Troubleshooting](#troubleshooting). If yours isn't:
 
 1. On G's Dash's **Help** page, open **Cluster report** if the problem is in the cluster or HUD.
-2. Reply to your order email with what happened, your car's model and year, and the report text if you have it.
+2. Reply to your order email with what happened, your car's model and year, and the report file if you have it.
 
 Moving a code to another car is done the same way: reply to your order email.
 
