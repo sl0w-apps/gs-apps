@@ -448,7 +448,7 @@ Genesis, PlayStation and Nintendo 64. You supply the games: none are included, a
   lets you find a game's artwork again, clear it, or delete the game.
 - **Add games:** scan the code with your phone and send a game you own: the game file or a `.zip` of it. A
   PlayStation game can be a `.cue` with its `.bin` tracks, a `.chd`, a `.pbp` or an `.iso`. Games, saves and artwork
-  share up to 2 GB (less if you choose, in **Settings**). **New link** gives a new code and stops the old one.
+  share up to 1 GB (less if you choose, in **Settings**). **New link** gives a new code and stops the old one.
 - **PlayStation needs its BIOS,** a 512 KB file from a PlayStation you own. Open **PlayStation** in the library and
   scan its code to send it.
 - **Players:** up to four. Each phone that scans the code on **Players** becomes the next player and shows a
