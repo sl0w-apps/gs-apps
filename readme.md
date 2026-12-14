@@ -355,12 +355,15 @@ synced lyrics or a visualizer, and the song's progress. There's nothing to sign 
 - Where the car allows it, drag the progress bar to move within the song.
 - Album art and lyrics need the car online. Without them, G's Music shows the visualizer, and its settings page says
   the car is offline.
+- A song without album art shows its title and artist, large, where the art would be.
 
 Tap the **G** for settings. Each setting shows all its choices side by side: tap the one you want.
 
 | Section | Setting | Choices |
 | --- | --- | --- |
-| This screen | **Show** | Lyrics (songs without synced lyrics show the visualizer), Visualizer, or Nothing |
+| This screen | **Layout** | Artwork and lyrics, or Full-screen visualizer (the visualizer across the whole screen, nothing else) |
+| This screen | **Show** | Lyrics (songs without synced lyrics show the visualizer), Visualizer, or Nothing, beside the art |
+| This screen | **Song name** | Without artwork (the title and artist only when a song has no art), or Always (also above the lyrics) |
 | Visualizer | **Style** | Bars, Spectrum, Wave or Dots |
 | Visualizer | **Colors** | Artwork (the album art's colors), White, or Theme (the colors of the theme picked in G's Dash) |
 | Visualizer | **Motion** | Calm, Normal or Lively |
@@ -448,7 +451,11 @@ Genesis, PlayStation and Nintendo 64. You supply the games: none are included, a
   lets you find a game's artwork again, clear it, or delete the game.
 - **Add games:** scan the code with your phone and send a game you own: the game file or a `.zip` of it. A
   PlayStation game can be a `.cue` with its `.bin` tracks, a `.chd`, a `.pbp` or an `.iso`. Games, saves and artwork
-  share up to 1 GB (less if you choose, in **Settings**). **New link** gives a new code and stops the old one.
+  are kept by G's Games Emulator, outside the space the car gives the app itself: up to 4 GB, or 1 to 32 GB as you
+  choose in **Settings** (**Game storage**), never more than the head unit has free. **Add games** shows how much is
+  used. **Delete all games** (tap it, then **Sure?**) deletes every game, save, artwork and BIOS file. The games stay
+  on the head unit when you uninstall G's Games, so delete them first if you are removing it for good. **New link**
+  gives a new code and stops the old one.
 - **PlayStation needs its BIOS,** a 512 KB file from a PlayStation you own. Open **PlayStation** in the library and
   scan its code to send it.
 - **Players:** up to four. Each phone that scans the code on **Players** becomes the next player and shows a
@@ -456,10 +463,11 @@ Genesis, PlayStation and Nintendo 64. You supply the games: none are included, a
   **Buttons** sets which button does what for that pad and each console, and the stick's directions.
 - **Playing:** the game shows in the middle with nothing over it. **Full screen** shows just the game; tap it, or
   press the controller's back button, to get the buttons back.
-- **Pause** opens the pause menu: **Resume**, **Restart** and **Quit**, three save slots, **Where you left off**, and
+- **Menu** (beside the game, or in the top bar on any page while a game is loaded) pauses the game and opens the
+  menu: **Resume**, **Restart** and **Quit**, three save slots, **Where you left off**, and
   the options: **Sound**, **Also on** (a copy of the game in the cluster or on the HUD, with the Cluster renderer),
   and **Full screen** (**Fit** keeps the game's shape, **Stretch** fills the screen). The back button resumes. If
-  something is wrong, the **Status** lines at the bottom of the pause menu say what.
+  something is wrong, the **Status** lines at the bottom of the menu say what.
 - **When the car moves,** the game saves where you are and stops. Park again and it picks up right there.
 
 Nintendo 64 and PlayStation are the most demanding: some games may run slowly.
@@ -534,12 +542,12 @@ Nintendo 64 and PlayStation are the most demanding: some games may run slowly.
 
 | Problem | What to do |
 | --- | --- |
-| A game doesn't start | Pause, or open the play page, and read what it says. **Restart emulator** starts the emulator again. If it says G's Games Emulator is missing or too old, install or update it from the Store. |
+| A game doesn't start | Open **Menu**, or the play page, and read what it says. **Restart emulator** starts the emulator again. If it says G's Games Emulator is missing or too old, install or update it from the Store. |
 | A PlayStation game won't start | It needs its BIOS. Open **PlayStation** in the library and send the BIOS from your phone. |
 | The phone page won't open | Keep the car on the phone's hotspot and the **Add games** or **Players** page open. **New link** makes a new code. |
 | A button does the wrong thing | **Players**, then **Buttons** on that player: set it for that console. |
-| No sound, or it breaks up | Check **Sound** in the pause menu and the car's volume. The **Status** lines in the pause menu say what the sound is doing. |
-| The game runs slowly | Nintendo 64 and PlayStation games are the most demanding. **Status** in the pause menu shows the speed. |
+| No sound, or it breaks up | Check **Sound** in **Menu** and the car's volume. The **Status** lines in **Menu** say what the sound is doing. |
+| The game runs slowly | Nintendo 64 and PlayStation games are the most demanding. **Status** in **Menu** shows the speed. |
 
 ---
 
