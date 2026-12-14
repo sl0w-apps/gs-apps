@@ -73,7 +73,7 @@ These parts are not the licensor's work and keep their own licenses (each licens
   change and replace that one file as the LGPL allows.
 - `licensing/car/gslic_nacl.js`: TweetNaCl 1.0.3, public domain.
 - The licensing server's npm dependencies (`licensing/server/`), each under its own license.
-- The separate tools G's TV Mirroring and G's Helper are not part of this repository; they are GPL-3.0-or-later,
+- The separate tools G's TV Tools and G's Helper are not part of this repository; they are GPL-3.0-or-later,
   with their source in their own repository.
 
 ---
