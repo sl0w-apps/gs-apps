@@ -140,6 +140,8 @@ between the two (**Split** or **Full**, at the top of **Cluster & HUD**) draw th
 | Comic | A comic book page round the map: your speed huge in a yellow panel, the gear in a speech bubble, and the revs as a sound effect, VRRROOOOM!, that lights letter by letter and turns white at the redline, with a SHIFT! burst at your shift point and fuel and oil as rows of printed dots. On the center screen your speed sits in a burst with speed lines that reach in farther the faster you go, a narration box tells the story, and the G-meter is a punch that lands where the car is pushed, with its own sound effects | No |
 | Christmas | A snowy Christmas night round the map: a pine wreath whose string of lights fills with your speed, a red bow; a candy cane for your revs round your gear in a red ornament, a gold star at your shift point; fuel and oil ribbons, snowflakes | No |
 | Fruitiger | The glossy sky-and-water look of the late 2000s round the map: your speed in a glass orb ringed by bubbles that fill with it; your revs as a gel arc round your gear in a green orb, a sun glint at your shift point; fuel and oil as glass tubes of water; a blue sky, clouds, soap bubbles and a green hill | No |
+| Streak | A night drive in one long exposure, stripped to one idea: a single streak of light. It starts hair-thin, runs the width of the cluster over a wet road and whips up the right side with your revs, red past the redline and all red at your shift point, with your speed and gear large above it. Fuel and oil are two fine lines in the corner (amber when low or hot). On the center screen a night road in one long exposure: headlights and tail lights run to the horizon as ribbons, faster as you go, your own streak reaches down the road with your revs, and the road itself is the G-meter: it bends the way you corner, and its horizon moves as you brake and pull. The HUD has the same streak. | Yes |
+| Neon | Neon signs on a brick wall at night, round the map. Your speed is bent from one big glass tube with the drive mode in script over it, and your revs climb a lightning bolt of nested tubes, red from the redline, the whole bolt flashing electric blue at your shift point. Fuel and oil are tubes of gas lit as far as they are full, red when low or hot, and everything lights the bricks behind it. On the center screen a rocket's neon flames grow with your revs, stars chase past it at your speed, and the G-meter is an atomic starburst whose rays light toward the g. | No |
 | LCI 2 | A late M car's race display round the map: the speedometer's blue chevron and the tach's red one by the cluster's edges, the speed and gear inside them | No |
 | GT3, E46, Jet, Group C, Agent, Synthwave, LCI 4 | A GT3 race dash, the E46's orange dials, a fighter jet, an 80s endurance racer, a spy car's gadget dashboard, an 80s neon night drive, a late M car's curved display (on the whole cluster a faceted blue panel with the speed and the gear, a slanted red rev bar, shift lights over the top and slanted oil, coolant and fuel gauges; round the map, the G-meter in a blue hexagon and a slanted rev band) | Yes, switchable |
 | Apex, Dials, RPG, Blueprint | A modern sport cluster, five classic gauges, a role-playing game's menu, an engineering drawing | Always |
@@ -219,7 +221,7 @@ the **Theme** page, under **Ambient light**:
 | --- | --- |
 | **Change with theme** | On or off for the theme that's on now. Kept per theme, and per color where a theme has colors. Where it's off, the car keeps its own color. |
 | **Color** | Step with − and +: **Theme color**, a named color (Red, Orange, Amber, Yellow, Green, Cyan, Blue, Violet, Pink, White), or one of BMW's twelve numbered colors |
-| **Multi-color** | On by default. With Theme color picked, the dash, the doors, the center console and the footwells share the theme's colors in proportion to how much of each it draws: Apex's blue, green and red each get their own zones, while a theme of one color stays that color everywhere. LCI and LCI 2 light red, blue and white. |
+| **Multi-color** | On by default. With Theme color picked, a theme that has colors to choose from (Colors, Digital '84, Pixel, Pocket and others) lights the whole cabin in the color you picked; Vector's Motorsport lights the M colors. In the other themes the dash, the doors, the center console and the footwells share the theme's own colors, two-tone wherever the theme draws two: F90's white dash over red, Blueprint's white over blue, Prototype's blue over yellow, Synthwave's cyan and pink, M Style's blue and red, LCI's red, blue and white, Apex's blue, green and red. A theme of one color stays that color everywhere. |
 
 Your car's brightness is kept. If the lights don't answer, G's Dash asks twice more over the next few minutes (the
 Color line says so), then offers only BMW's numbered colors until it starts again.
@@ -258,8 +260,8 @@ layout, it can be coded to M with BimmerCode.
 | **Map** | The HUD map (needs Maps on cluster) |
 | **Stock** | The car's own |
 
-Whatever the picks, G's TV's picture takes the cluster's middle or the HUD while you send it there (parked only), and
-the pick comes back when it stops. Directions during a route still take the cluster's middle, and so does a whole-cluster
+Whatever the picks, G's TV's picture takes the cluster's middle or the HUD while you send it there, and the pick comes
+back when it stops. Changing the pick here while it shows takes G's TV off. Directions during a route still take the cluster's middle, and so does a whole-cluster
 theme.
 
 Each pick has its own icon; **Stock**, the car's own, has none. A pick that needs something first says what under its
@@ -283,8 +285,8 @@ last press.
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| **Map size** | Default | How big the map is on the cluster while it shows there (the Map pick, or Auto during a route). **Default**: in the theme's window between the speed and the gear, the same window the logo, widgets and G's Music always use, whatever size the map has (G's TV and G's Games go by **Content size**). The larger sizes are for M Style and the other BMW-style themes. **Medium** reaches just past the speed and the gear. **Wide** shows all of the map at its own shape across the middle of the dials, its sides fading into them. **Full** fills the space inside the dials, behind their numbers. Wide and Full always cover the car's AUTO H and PARK icons. Wide and Full send a much larger map to the cluster: with a lot moving, the map and the dials can lag, so G's Dash asks before turning either on, and while one shows the HUD's **Auto** keeps your theme instead of a second map. Each size has its own map layout: when the phone sends its whole cluster picture (Maps on cluster 0.18.0 or later, with map layouts), all of the map shows at that size, nothing cut or stretched, from the next time the phone connects. When it sends only the 1088x480 map, as CarPlay does on most cars, Wide still shows all of it; Default and Medium show its full height with the sides cut, and Full its full width with the top and bottom cut. With Wide or Full in Auto, the theme switches to its larger version when a route starts and back when it ends. Other themes show the larger sizes dimmed. |
-| **Content size** | Default | How big G's TV and G's Games are on the cluster. **Default**: the picture fills the theme's window, the speed and gear beside it as always. **Wide**: the picture fills the space between the dials, the speed and gear over its edges (BMW-style themes only; the others keep the window). The logo, widgets, G's Music and Stock never change with it. |
+| **Map size** | Default | How big the map is on the cluster while it shows there (the Map pick, or Auto during a route). **Default**: in the theme's window between the speed and the gear, the same window the logo, widgets and G's Music always use, whatever size the map has (G's TV and G's Games go by **Content size**). The larger sizes are for M Style and the other BMW-style themes. **Medium** reaches just past the speed and the gear. **Wide** shows all of the map at its own shape across the middle of the dials, its sides fading into them. **Full** fills the space inside the dials, behind their numbers and down to the foot of the dials; the phone draws it a little smaller and the cluster stretches it, so the dials stay smooth. Wide and Full always cover the car's AUTO H and PARK icons. Wide and Full send a much larger map to the cluster: with a lot moving, the map and the dials can lag, so G's Dash asks before turning either on, and while one shows the HUD's **Auto** keeps your theme instead of a second map. Each size has its own map layout: when the phone sends its whole cluster picture (Maps on cluster 0.18.0 or later, with map layouts), all of the map shows at that size, nothing cut or stretched, from the next time the phone connects. When it sends only the 1088x480 map, as CarPlay does on most cars, Wide still shows all of it; Default and Medium show its full height with the sides cut, and Full its full width with the top and bottom cut. With Wide or Full in Auto, the theme switches to its larger version when a route starts and back when it ends. Other themes show the larger sizes dimmed. |
+| **Content size** | Default | How big G's TV and G's Games are on the cluster. **Default**: the picture fits in the theme's window, the speed and gear beside it as always. **Wide**: a larger window, just past the speed and gear, the same as **Map size** Medium (M Style and the other BMW-style themes only; the others keep their window). A picture keeps its own shape, so a tall video grows less than a wide one. The logo, widgets, G's Music and Stock never change with it. |
 | **Theme change** | Slide | How a new theme replaces the old one on the cluster: **Slide**, or **Instant** for a faster change. |
 | **Model badge** | On | The car's model badge (M440i, for example) at the top middle of the cluster, above the map, in a plaque in the theme's style, at every Map size. Off, the theme covers the badge and the plaque goes too. Whole-cluster themes always cover it. |
 | **Small HUD** | On | Draws your HUD smaller, next to the car's own speed and speed-limit sign instead of under them. |
@@ -296,6 +298,8 @@ last press.
 
 The page scrolls when its rows don't all fit. A switch a theme can't use is shown dimmed, with the reason, never hidden.
 **Maps on cluster** has no switch here: it's on as the tool installs it, and its own app turns it on or off.
+
+**Turn card.** Maps on cluster's turn card (the next turn's arrow, distance and road) shows on the map inside a G's Dash theme too, at the top or bottom of the map as its own app sets it. This needs Cluster renderer 0.11.0 and Maps on cluster 0.20.0 or newer; with older ones the map shows without the card.
 
 **Good to know:**
 
@@ -311,7 +315,7 @@ The page scrolls when its rows don't all fit. A switch a theme can't use is show
   the car's own shows after 5 seconds.
 - Nothing is drawn on the cluster or the HUD while the car switches on or off. It comes back a few seconds later.
 - If a theme makes the cluster restart, G's Dash goes back to the car's own dials (or HUD) and says so on this page.
-  It stays off for that theme, after updates too, until you tap **Restart cluster** on Help. Other themes work as usual.
+  It stays off for that theme, after updates too, until you tap **Restart cluster** on Help. If it happens a second time, it stays off until an update changes how that theme is drawn. Other themes work as usual.
 
 ### Widgets
 
@@ -340,7 +344,8 @@ The bar turns orange past it.
 | **Intake air**, **Charge air** | The air going into the engine, and the charged air before the throttle\* |
 | **Exhaust** | The exhaust temperature after the catalyst, as the engine computer works it out\* |
 | **Tire temp** | The hottest of the four tires |
-| **Boost**, **Boost peak** | The boost and its peak, as the car's Sport display shows them |
+| **Boost** | The boost, as the car's Sport display shows it |
+| **Boost peak** | The highest boost of this drive, counted while the tile is showing: the engine computer's reading where it gives one, else the Sport display's. It starts again when the tile has not been showing, or the engine has been off, for 10 minutes |
 | **Boost actual**, **Boost target** | The boost the engine makes and the boost it aims for, above the air outside (below 0 off the throttle)\* |
 | **Oil pressure**, **Fuel pressure** | The engine's oil pressure and the fuel pressure on the low side\* |
 | **Torque**, **Power** | Engine torque, and power as a share of the engine's maximum |
@@ -464,8 +469,19 @@ The built-in decoder shows how many milliseconds a frame took. A video can still
 driving. Turning it on asks you to accept a warning first. While it is on, video plays on the center screen, the
 cluster and the HUD while the car moves.
 
+G's TV opens on **What to watch**: a card for each thing it plays, **YouTube** and **Spelunkr** first, then **Phone
+screen**, **Send a video**, your own sources and **Add source** (swipe sideways for the rest). Each card says what is on it now: the
+channel and program to carry on with, the YouTube video you left, or whose YouTube account is signed in. Tap a card to
+open it. Starting another card stops the YouTube video and keeps its place; opening **YouTube** again carries on there.
+
+**Leaving the app and stopping it.** G's TV keeps playing when you open another app: on the cluster or the HUD if you
+sent it there, otherwise its sound only. After a drive it starts again by itself only where the picture shows. **Stop**,
+on every player, ends what is playing, takes it off the cluster and the HUD and closes the browser. **Exit**, at the top
+of **What to watch**, does the same and closes G's TV. After either, G's TV uses almost no processor time until you play
+something again.
+
 - **Spelunkr:** channels of programs. **Guide** lists what's on.
-- **YouTube:** search and watch YouTube, parked only. Needs **G's TV Tools** 0.10.3 or newer and the car on your
+- **YouTube:** search and watch YouTube. Needs **G's TV Tools** 0.10.3 or newer and the car on your
   phone's hotspot. Tap the search field for the car's own keyboard (the one the Store's Add source uses), or type
   on the keys G's TV shows under it. Your last searches show in the empty field. Tap **Search**, then a video. Each video in the
   lists shows its thumbnail and length, loaded over the hotspot as you scroll. Results come 20 at a time: **More results** under the list adds the next 20. Tap the picture for **Pause**, the 10-second
@@ -486,34 +502,43 @@ cluster and the HUD while the car moves.
   (G's TV Tools 0.13.0 or newer): tap the app's Cast icon and choose **G's TV** when
   the phone is on the same Wi-Fi as the car, or link it with the TV code shown (in the app: your picture, Settings,
   General, Watch on TV, Enter TV code). The video plays on the car while the YouTube page is open; play, pause and
-  skip work from the phone and from the car. With G's TV Tools 0.17.0 or newer, **Phone** also has **Sign in**: scan
-  the QR code with a phone on the car's Wi-Fi and do Google's own sign-in on that page (it shows the car's browser;
-  type in the box at the top and tap the picture). The first time, G's TV Tools downloads a second browser for this
-  (about 210 MB). Once signed in, **Liked**, **Playlists** (Watch later first) and **Subscriptions** list your own videos
-  with their thumbnails (a playlist's cover with G's TV Tools 0.18.0 or newer), on the **Phone** view and in the empty search field. The car keeps only YouTube's sign-in cookies, never the
-  password; **Sign out** signs the car's browser out and forgets them. Google may still ask for an extra check or
-  refuse the browser. Videos still play with YouTube's ads, as when signed out.
+  skip work from the phone and from the car. **Sign in** (next to **Phone**, G's TV Tools 0.17.0 or newer) shows a QR
+  code at once: scan it with a phone on the car's Wi-Fi and do Google's own sign-in on the page it opens (it shows the
+  car's browser; type in the box at the top and tap the picture). The page on the car says how far it has got. The
+  first time, G's TV Tools downloads a second browser for this (about 210 MB). Once signed in, your subscriptions open,
+  and **Liked**, **Playlists** (Watch later first) and **Subscriptions** list your own videos with their thumbnails
+  (a playlist's cover with G's TV Tools 0.18.0 or newer), in the empty search field and under **Account**, which also
+  has **Sign out**. The car keeps only YouTube's sign-in cookies, never the password; **Sign out** signs the car's
+  browser out and forgets them. Google may still ask for an extra check or refuse the browser. Videos still play with
+  YouTube's ads, as when signed out.
 - **Your sources:** a direct H.264 MP4, or an HLS link (a `.m3u8` of H.264 video and AAC sound). Tap **Add source** and
   scan the code with your phone to send one. Hold a source to rename, change or remove it.
 - **Send:** a video from the phone's camera roll. The car shows a QR code. On the phone, choose the video and keep that
   page open. Play, pause, the 10-second skips and the bar on the phone control the picture. The car does not keep a copy. On an iPhone the
   picker often converts the video to H.264. HEVC plays when G's TV Tools 0.3.0 is installed. The page says whether
   its port is listening and whether this car can open it.
-- **Cluster** and **HUD** put the picture there too, while parked: a TV channel, YouTube, a video sent from your
-  phone or your phone's screen. The center screen always plays it; one of the two at a time. It takes that place whatever G's Dash's pick for it is, Map and Stock included,
-  and keeps it until you change that pick in G's Dash yourself: from then on your pick shows, and the picture is back
-  when you pick **Auto** there or choose **Cluster** or **HUD** here again. The exceptions: during a route the cluster
-  shows the directions, and a whole-cluster theme without a window keeps the middle (the HUD still works).
+- **Size** makes the picture larger on the center screen, on a TV channel and YouTube. The screen is
+  much wider than a video, so a whole picture (**Fit**) has black bars beside it. **Full** grows it until it reaches
+  from side to side, which cuts its top and bottom (more than a third of a normal 16:9 video, so titles and subtitles
+  at the edges can be lost); **Zoom** is halfway. Each tap goes to the next, and the choice is kept. The picture is
+  never stretched out of shape. The cluster and the HUD keep their own size.
+- **Cluster** and **HUD** put the picture there too: a TV channel, YouTube, a video sent from your
+  phone or your phone's screen. The center screen always plays it; one of the two at a time. G's TV goes there only
+  when you choose it, and starts with both off each time the car does. If G's Dash has **Map** or **Stock** there, it
+  makes room as if you had picked **Auto**, and your pick comes back when G's TV leaves. Change that pick in G's Dash
+  yourself and G's TV turns **Cluster** or **HUD** off; choose it here again to bring the picture back. During a route
+  the cluster shows the directions, and TV returns when the route ends. A whole-cluster theme without a window has no
+  room for it (the HUD still works), and G's TV says so.
   In the cluster the picture is sized to the part of the middle you can see (your G's Dash theme's window, or the
   car's own map between its dials), so none of it is hidden under the dials or their fade.
 - **Settings** (tap the **G**): **Video in motion** (see above), and **YouTube storage**: the two browsers G's TV Tools
   keeps for YouTube (the video browser, and the sign-in browser once you have signed in), with their size. **Delete**
   (tap it twice) frees that space; the browser downloads again the next time a video plays or you sign in, and your
-  sign-in stays. They are in G's TV Tools' own folder, not in G's TV's space. Cluster and HUD are chosen on the player. After driving, the channel carries on where you stopped.
+  sign-in stays. They are in G's TV Tools' own folder, not in G's TV's space. Cluster and HUD are chosen on the player. After driving, what was playing carries on where you stopped.
 
 ### Phone mirroring
 
-Needs the **G's TV Tools** tool. Open G's TV and tap **Phone**.
+Needs the **G's TV Tools** tool. Open G's TV and tap **Phone screen**.
 
 To mirror an iPhone:
 
@@ -588,7 +613,7 @@ Nintendo 64 and PlayStation are the most demanding: some games may run slowly.
 | --- | --- |
 | The cluster or HUD is stuck, blank or wrong | G's Dash, **Help**, **Restart cluster** |
 | Nothing of G's Dash shows in the cluster | Install the **Cluster renderer** from the Store and check **Cluster** is on (**Cluster & HUD**). |
-| G's Dash went back to the car's own dials or HUD | That theme made the cluster restart, so G's Dash keeps it off. Pick another theme, or **Restart cluster** to try it again. |
+| G's Dash went back to the car's own dials or HUD | That theme made the cluster restart, so G's Dash keeps it off. Pick another theme, or **Restart cluster** to try it again (once: after a second time it waits for an update). |
 | The cluster stays dark, even after restarting the head unit | Pick another theme (or turn **Enabled** off in **Options**), then **Help**, **Restart cluster** with G's Helper installed. Updating the Cluster renderer also clears it. |
 | No cluster or HUD, and **Options** says "the cluster restarted twice" | The Cluster renderer keeps G's Dash off after two cluster restarts in a few minutes. Switch the car off and let it sleep for 2 minutes, or **Help**, **Restart cluster** with G's Helper installed. |
 | The HUD went back to the car's own and stays there | **Help**, **Reset display guard** (needs G's Helper), or update the Cluster renderer. |
@@ -622,9 +647,9 @@ Nintendo 64 and PlayStation are the most demanding: some games may run slowly.
 | YouTube: "needs ... MB free on the head unit" | The browser's first download did not fit. Remove something large from the Store, then open YouTube again. |
 | YouTube asks to check that this is not a robot | YouTube is limiting this connection. Try again later. |
 | The phone cannot open the Send page | Install **G's TV Tools** from this Store, keep the car on the phone's hotspot, and leave **Send** open. Stop turns it off. |
-| Phone mirroring asks for G's TV Tools | Install it from `sl0w-apps/gs-apps`, then open **Phone** again. |
+| Phone mirroring asks for G's TV Tools | Install it from `sl0w-apps/gs-apps`, then open **Phone screen** again. |
 | The phone's picture dropped | The Phone page says why. Pick **G's TV** in Screen Mirroring on the iPhone again. To watch a video, start Screen Mirroring first and play the video in its app, rather than using the app's own AirPlay button. |
-| No sound | Sound is experimental. Check that **Settings**, **Sound** is on **Car speakers**, and that the car's volume is up. |
+| No sound | Sound is experimental. Check that the car's volume is up. |
 
 ### G's Games
 
