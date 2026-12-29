@@ -3,11 +3,14 @@
  * driving-mode slot when the car's Logo page was on one). Static, no secrets. The
  * car's side is kit/runtime/gif_drop.js (it says the whole exchange); this page:
  *
- *   <this page>#v=2&s=<topic>.<key>&a=<app name>&w=<px>&h=<px>&i=1&j=1   from the car's QR code (v=1: an older app, turned away;
+ *   <this page>#v=2&s=<topic>.<key>&a=<app name>&w=<px>&h=<px>&i=1&j=1&mh=<host>   from the car's QR code (v=1: an older app, turned away;
+ *                                                                   mh: the mailbox the car listens on; without it an app that still
+ *                                                                   listens on ntfy.sh, told to update;
  *                                                                   i: the app takes a still picture too, 1 a PNG, 2 a JPEG too)
  *   <this page>                                                  typed by hand: asks for the car's 6-digit code,
  *                                                                topic + key = PBKDF2-SHA256(code, "ng_widget/code/2", 100000)
- * Sends iv | AES-256-GCM(key, gif) (additional data "ng_widget/2/gif") to https://ntfy.sh/<topic> as an
+ * Sends iv | AES-256-GCM(key, gif) (additional data "ng_widget/2/gif") to the mailbox (MAILBOX/<topic>, our own:
+ * licensing/server/src/mailbox.js; ntfy.sh refuses what a page on another site sends since December 2026) as an
  * attachment, then AES-256-GCM(key, {t:'gif', s:<topic>, url, size, sha256, fit, name}) (additional data
  * "ng_widget/2") as a message, and waits for the car's encrypted {t:'got'} and {t:'done', ok}.
  * A GIF goes as it is; any other picture the browser can open (JPEG, PNG, WebP, HEIC on an iPhone) is drawn at
@@ -17,7 +20,12 @@
  */
 (function () {
   'use strict';
-  var MAILBOX = 'https://ntfy.sh';        // keep in step with connect-src in index.html
+  // The mailbox: ours, on the license server (keep in step with connect-src in index.html). The car's QR code names
+  // the one it listens on (mh); a typed 6-digit code brings none, and means this one.
+  var MAILBOX_NAME = 'gs-license.superc0deg.workers.dev';
+  var MAILBOX_HOST = 'https://' + MAILBOX_NAME, MAILBOX = MAILBOX_HOST + '/mail';
+  function useMailbox(host) { return String(host || '').toLowerCase() === MAILBOX_NAME; }
+  var HINT_MS = 45 * 1000;                 // no answer from the car for this long: say what to check
   // version 2: an older app's QR (v=1) is turned away, and its messages, files and codes are not read
   var AAD = new TextEncoder().encode('ng_widget/2');
   var AAD_FILE = new TextEncoder().encode('ng_widget/2/gif');
@@ -103,12 +111,12 @@
   }
   /** the sealed GIF as an ntfy attachment: resolves its download link */
   function upload(topic, bytes) {
-    return fetch(MAILBOX + '/' + topic, { method: 'PUT', body: new Blob([bytes], { type: 'application/octet-stream' }), headers: { Filename: 'widget.bin' },
+    return fetch(MAILBOX + '/' + topic, { method: 'PUT', body: new Blob([bytes], { type: 'application/octet-stream' }),
       cache: 'no-store', referrerPolicy: 'no-referrer', credentials: 'omit' })
       .then(function (r) { if (!r.ok) throw mailboxError(r); return r.json(); })
       .then(function (m) {
         var a = m && m.attachment;
-        if (!a || typeof a.url !== 'string' || a.url.indexOf(MAILBOX + '/file/') !== 0) throw new Error('the mailbox did not keep the file');
+        if (!a || typeof a.url !== 'string' || a.url.indexOf(MAILBOX_HOST + '/file/') !== 0) throw new Error('the mailbox did not keep the file');
         return a.url;
       });
   }
@@ -230,9 +238,13 @@
     }).then(function (r) {
       sentId = r && r.id;
       busy('Waiting for the car…', 'Uploaded. The car picks it up within a few seconds while it shows the code.');
-      var until = Date.now() + WAIT_MS, got = false;
+      var until = Date.now() + WAIT_MS, hintAt = Date.now() + HINT_MS, got = false;
       function loop() {
-        if (Date.now() > until) { failWith(got ? 'The car did not use it (no answer).' : 'The car has not picked it up. Is the code still on its screen, and is the car online?'); return null; }
+        if (Date.now() > until) { failWith(got ? 'The car did not use it (no answer).' : 'The car has not picked it up. Is the code still on its screen, and is the car online? If G\u2019s Dash is older than 0.154.5, update it in the car\u2019s Store first.'); return null; }
+        if (!got && hintAt && Date.now() > hintAt) {
+          hintAt = 0;
+          busy('Still waiting for the car…', 'Check that the code is still on the car\u2019s screen and that the car is online. If G\u2019s Dash is older than 0.154.5, update it in the car\u2019s Store, then tap Upload again.');
+        }
         return poll(st.topic, sentId || 'all').then(function (list) {
           return Promise.all(list.map(function (m) { return unseal(st.key, m.message).catch(function () { return null; }); }));
         }, function () { return []; }).then(function (ps) {
@@ -281,6 +293,8 @@
   if (h.get('v') === '2') {
     var st = parseState(h.get('s'));
     if (!st) { failWith('This code is not complete. Scan the code on the car’s screen again.'); return; }
+    // an app from before the mailbox moved still waits on ntfy.sh, where this page can no longer send
+    if (!useMailbox(h.get('mh'))) { failWith('Sending from the phone needs a newer version of the app. Update G\u2019s Apps in the car\u2019s Store, then scan the code again.'); return; }
     if (h.get('a')) { try { var app = cleanName(new TextDecoder().decode(fromB64u(h.get('a')))).slice(0, 40); if (app) { $('app').textContent = app; document.title = app + ': send a GIF'; } } catch (e) { /* plain title */ } }
     var w = Number(h.get('w')), hh = Number(h.get('h'));
     formPage(st, w > 0 && hh > 0 && w <= 4096 && hh <= 4096 ? { w: w, h: hh } : null, Number(h.get('i')) >= 1, Number(h.get('i')) >= 2 || h.get('j') === '1');
