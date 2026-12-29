@@ -2,16 +2,22 @@
  * G's TV (ng_tv): send a source's name and link from the phone to the car. Static, no secrets: see
  * apps/ng_tv/sources/tv_handoff.js (the car's side).
  *
- *   <this page>#v=1&s=<topic>.<key>[&m=e&n=<name>]   from the car's QR code (m=e: rename / new link)
+ *   <this page>#v=1&s=<topic>.<key>&mh=<host>[&m=e&n=<name>]   from the car's QR code (m=e: rename / new link; mh: the mailbox the car
+ *                                                    listens on; without it an app that still listens on ntfy.sh, told to update)
  *   <this page>                                      typed by hand: asks for the car's 6-digit code,
  *                                                    topic + key = PBKDF2-SHA256(code, "ng_tv/code/1", 100000)
  * Sends AES-256-GCM(key, {t:'source', s:<topic>, name, url}) (additional data "ng_tv/1") to
- * https://ntfy.sh/<topic>, then waits for the car's encrypted {t:'got'} and {t:'done', ok}.
+ * the mailbox (MAILBOX/<topic>, our own: licensing/server/src/mailbox.js), then waits for the car's encrypted {t:'got'} and {t:'done', ok}.
  * The car checks everything again; this page's checks only save a wasted trip.
  */
 (function () {
   'use strict';
-  var MAILBOX = 'https://ntfy.sh';        // keep in step with connect-src in index.html
+  // The mailbox: ours, on the license server (keep in step with connect-src in index.html). The car's QR code names
+  // the one it listens on (mh); a typed 6-digit code brings none, and means this one.
+  var MAILBOX_NAME = 'gs-license.superc0deg.workers.dev';
+  var MAILBOX = 'https://' + MAILBOX_NAME + '/mail';
+  function useMailbox(host) { return String(host || '').toLowerCase() === MAILBOX_NAME; }
+  var HINT_MS = 45 * 1000;                 // no answer from the car for this long: say what to check
   var AAD = new TextEncoder().encode('ng_tv/1');
   var CODE_SALT = 'ng_tv/code/1', CODE_ROUNDS = 100000;
   var MAX_NAME = 32, MAX_URL = 2048;
@@ -131,9 +137,14 @@
       sentId = r && r.id;
       $('busy-title').textContent = 'Waiting for the car…';
       $('busy-text').textContent = 'Sent. The car picks it up within a few seconds while G\'s TV shows the code.';
-      var until = Date.now() + WAIT_MS, got = false;
+      var until = Date.now() + WAIT_MS, hintAt = Date.now() + HINT_MS, got = false;
       function loop() {
-        if (Date.now() > until) { failWith(got ? 'The car did not save it (no answer).' : 'The car has not picked it up. Is G\'s TV still showing the code, and is the car online?'); return null; }
+        if (Date.now() > until) { failWith(got ? 'The car did not save it (no answer).' : 'The car has not picked it up. Is G\'s TV still showing the code, and is the car online? If G\'s TV is older than 0.33.2, update it in the car\'s Store first.'); return null; }
+        if (!got && hintAt && Date.now() > hintAt) {
+          hintAt = 0;
+          $('busy-title').textContent = 'Still waiting for the car…';
+          $('busy-text').textContent = 'Check that G\'s TV still shows the code and that the car is online. If G\'s TV is older than 0.33.2, update it in the car\'s Store, then tap Add source again.';
+        }
         return poll(st.topic, sentId || 'all').then(function (list) {
           return Promise.all(list.map(function (m) { return unseal(st.key, m.message).catch(function () { return null; }); }));
         }, function () { return []; }).then(function (ps) {
@@ -179,6 +190,8 @@
   if (h.get('v') === '1') {
     var st = parseState(h.get('s'));
     if (!st) { failWith('This code is not complete. Scan the code on the car\'s screen again.'); return; }
+    // an app from before the mailbox moved still waits on ntfy.sh, where this page can no longer send
+    if (!useMailbox(h.get('mh'))) { failWith('Sending from the phone needs a newer version of G\'s TV. Update G\'s Apps in the car\'s Store, then scan the code again.'); return; }
     var name = '';
     if (h.get('n')) { try { name = cleanName(new TextDecoder().decode(fromB64u(h.get('n')))); } catch (e) { name = ''; } }
     formPage(st, h.get('m') === 'e', name);
